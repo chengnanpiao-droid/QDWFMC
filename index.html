@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>매일의 영성훈련</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: 고요하고 다정한 새벽 기도실. 재촉하지 않는 말투, 넓은 여백.
+   IDEA: 새벽 '아침 경건회' 기도서 — 한 장씩 넘기며 다음 자리로 안내받는 길잡이.
+   PICTURE: 수평선 위로 떠오르는 해(헤더), 그리고 지금 해야 할 한 가지 질문이 담긴 큰 카드.
+   COLOUR+TYPE: 깊은 청록(새벽 하늘) 지배색, 흰 종이, 산호빛 해를 강조색. 제목 Gowun Batang, 본문 Noto Sans KR.
+   LAYOUT: 한 칸 기둥(680px). 헤더 띠 → 탭 → 오늘의 카드. 600px 아래에서 그대로 쌓임. */
+:root{color-scheme:light dark;
+--bg:light-dark(#f4f6f5,#0c171b);--paper:light-dark(#ffffff,#13232a);--ink:light-dark(#18262b,#e6eeec);
+--mute:light-dark(#5b6b70,#9fb2b5);--line:light-dark(#dde4e3,#24393f);
+--sky:light-dark(#11414f,#0a2c36);--sky2:light-dark(#1b5a69,#11404d);--sun:#ec7350;--sunsoft:light-dark(#fde6de,#3a2621);
+--leaf:light-dark(#2f7a5c,#7cc8a5)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 "Noto Sans KR",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.serif{font-family:"Gowun Batang",serif;font-weight:700;letter-spacing:-.01em}
+.top{background:var(--sky);color:#eef6f4;padding:22px max(5vw,16px) 0}
+.wrap{max-width:680px;margin:0 auto}
+.hd{display:flex;align-items:flex-end;justify-content:space-between;gap:12px}
+.hd h1{margin:0;font-size:clamp(26px,6vw,34px);line-height:1.1}
+.hd p{margin:4px 0 0;color:#b9d3d0;font-size:14px}
+.streak{text-align:right;font-size:13px;color:#b9d3d0;white-space:nowrap}
+.streak b{display:block;font:700 30px/1 "Gowun Batang",serif;color:#fff}
+.horizon{display:block;width:100%;height:64px;margin-top:10px}
+.tabs{display:flex;gap:4px;margin-top:-1px;background:var(--sky)}
+.tabs button{flex:1;background:none;border:0;color:#b9d3d0;font:500 15px "Noto Sans KR";padding:12px 4px;min-height:46px;border-radius:12px 12px 0 0;cursor:pointer}
+.tabs button[aria-selected=true]{background:var(--bg);color:var(--ink)}
+main{padding:20px max(5vw,16px) 60px}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:20px;padding:clamp(20px,4vw,32px);box-shadow:0 1px 0 var(--line),0 12px 30px -22px rgba(10,40,50,.4)}
+.card+.card{margin-top:16px}
+.kicker{font-size:14px;color:var(--sun);font-weight:700;margin:0 0 6px}
+.card h2{font-size:clamp(24px,5vw,32px);line-height:1.2;margin:0 0 10px;text-wrap:balance}
+.card h3{font-size:20px;margin:0 0 8px}
+.lead{color:var(--mute);margin:0 0 18px}
+.btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.b{appearance:none;border:1px solid var(--line);background:var(--paper);color:var(--ink);font:500 16px "Noto Sans KR";padding:12px 18px;min-height:48px;border-radius:14px;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:6px}
+.b.p{background:var(--sky2);border-color:var(--sky2);color:#fff}
+.b.s{background:var(--sun);border-color:var(--sun);color:#fff}
+.b.big{flex:1 1 200px;font-size:18px;min-height:64px}
+.b.ghost{border-color:transparent;background:none;color:var(--mute);padding-inline:8px}
+.b:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));gap:10px}
+.opt{text-align:left;border:1px solid var(--line);background:var(--paper);border-radius:16px;padding:14px 16px;cursor:pointer;color:var(--ink);font:inherit;min-height:56px}
+.opt b{display:block;font-family:"Gowun Batang",serif;font-size:18px}
+.opt span{font-size:14px;color:var(--mute)}
+.opt[aria-pressed=true]{border-color:var(--sun);background:var(--sunsoft)}
+label.f{display:block;font-weight:500;margin:14px 0 6px}
+input[type=text],input[type=time],textarea{width:100%;font:16px "Noto Sans KR";color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+textarea{min-height:130px;resize:vertical;line-height:1.6}
+.prog{display:flex;gap:5px;margin:0 0 16px}.prog i{flex:1;height:4px;border-radius:4px;background:var(--line)}.prog i.on{background:var(--sun)}
+.verse{border-left:3px solid var(--sun);padding:6px 0 6px 14px;margin:12px 0}
+.verse b{font-family:"Gowun Batang",serif;font-size:20px;display:block}
+.saying{background:var(--bg);border-radius:16px;padding:16px 18px;margin-top:10px}
+.saying p{margin:0;font-family:"Gowun Batang",serif;font-size:17px;line-height:1.75}
+.saying small,.src{display:block;color:var(--mute);font-size:13px;margin-top:8px}
+.teacher{border-top:1px solid var(--line);padding:14px 0 2px}
+.teacher:first-of-type{border-top:0}
+.teacher b{font-family:"Gowun Batang",serif;font-size:17px}
+.teacher p{margin:4px 0 0}
+ul.qs{margin:6px 0 0;padding-left:1.2em}ul.qs li{margin:4px 0}
+.note{font-size:14px;color:var(--mute);margin-top:14px}
+.breath{position:relative;height:260px;display:grid;place-items:center;margin:10px 0}
+.breath .c{width:110px;height:110px;border-radius:50%;background:radial-gradient(circle at 40% 35%,#ffb79f,var(--sun));box-shadow:0 0 0 18px var(--sunsoft);animation:br 11s ease-in-out infinite}
+@keyframes br{0%,100%{transform:scale(.75)}45%{transform:scale(1.45)}55%{transform:scale(1.45)}}
+.breath .t{position:absolute;bottom:0;left:0;right:0;text-align:center;font-family:"Gowun Batang",serif;font-size:19px}
+.timer{font:700 clamp(48px,14vw,72px)/1 "Gowun Batang",serif;text-align:center;margin:18px 0 4px;font-variant-numeric:tabular-nums}
+.days{display:grid;grid-template-columns:repeat(14,minmax(0,1fr));gap:6px;margin:10px 0 4px}
+.days i{aspect-ratio:1;border-radius:50%;border:2px solid var(--line)}
+.days i.done{background:var(--sun);border-color:var(--sun)}.days i.later{border-color:var(--sun);background:linear-gradient(90deg,var(--sun) 50%,transparent 50%)}
+.days i.today{outline:2px solid var(--ink);outline-offset:2px}
+.row{display:flex;justify-content:space-between;gap:12px;align-items:center;padding:12px 0;border-top:1px solid var(--line)}
+.row:first-child{border-top:0}
+.pill{font-size:13px;padding:3px 10px;border-radius:99px;background:var(--bg);color:var(--mute);white-space:nowrap}
+.pill.done{background:var(--sunsoft);color:var(--sun);font-weight:700}
+.big-n{font:700 52px/1 "Gowun Batang",serif;color:var(--sun)}
+details.e{border-top:1px solid var(--line);padding:12px 0}details.e summary{cursor:pointer;font-weight:500;min-height:32px}
+details.e dl{margin:8px 0 0}details.e dt{color:var(--mute);font-size:13px;margin-top:8px}details.e dd{margin:0;white-space:pre-wrap}
+.back{display:inline-flex;margin:-6px 0 8px -8px}
+#bell{position:fixed;inset:auto 12px 12px 12px;max-width:520px;margin:0 auto;background:var(--sky);color:#fff;border-radius:18px;padding:18px;box-shadow:0 20px 40px -10px rgba(0,0,0,.5);display:none;z-index:9}
+#bell.on{display:block}
+#toast{position:fixed;left:50%;top:14px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:12px;font-size:14px;opacity:0;transition:opacity .3s;pointer-events:none;z-index:10;max-width:90vw}
+#toast.on{opacity:1}
+@media(prefers-reduced-motion:reduce){.breath .c{animation:none}}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <div class="hd"><div><h1>매일의 영성훈련</h1><p id="dt"></p></div><div class="streak"><b id="sk">0</b>일 연속</div></div>
+  <svg class="horizon" viewBox="0 0 680 64" preserveAspectRatio="none" aria-hidden="true">
+    <defs><radialGradient id="g" cx="50%" cy="100%" r="60%"><stop offset="0" stop-color="#ec7350" stop-opacity=".55"/><stop offset="1" stop-color="#ec7350" stop-opacity="0"/></radialGradient></defs>
+    <rect x="0" y="0" width="680" height="64" fill="url(#g)"/>
+    <g stroke="#f6b49e" stroke-width="2" stroke-linecap="round" opacity=".8" id="rays"></g>
+    <path d="M300 64 A40 40 0 0 1 380 64 Z" fill="#ec7350"/>
+    <path d="M0 63 H680" stroke="#7fb3ad" stroke-width="1.5"/>
+  </svg>
+  <nav class="tabs" role="tablist">
+    <button role="tab" data-a="tab" data-v="today" aria-selected="true">오늘의 자리</button>
+    <button role="tab" data-a="tab" data-v="comm" aria-selected="false">공동체</button>
+    <button role="tab" data-a="tab" data-v="rec" aria-selected="false">나의 기록</button>
+  </nav>
+</div></header>
+<main><div class="wrap" id="app"></div></main>
+<div id="bell" role="alertdialog" aria-live="assertive"><h3 class="serif" style="margin:0 0 4px">약속한 말씀묵상 시간이에요</h3><p style="margin:0;color:#cfe2df">잠시 멈추고, 말씀 앞으로 나아가 볼까요?</p><div class="btns"><button class="b s" data-a="bellGo">지금 시작하기</button><button class="b" data-a="bellSnooze">10분 뒤에 다시</button></div></div>
+<div id="toast"></div>
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const pad=n=>String(n).padStart(2,'0');
+const ymd=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
+let T=ymd(new Date());
+
+/* ───── 내용 ───── */
+const QS=[
+ ['god','본문에서 만난 하나님은 어떤 분이셨나요?','예: 기다리시는 아버지, 길을 여시는 분, 침묵 속에 계신 분…'],
+ ['insight','어떤 부분을 새롭게 깨닫게 되었나요?','마음에 오래 머문 단어나 구절에서 시작해 보세요.'],
+ ['feel','말씀 앞에서 어떤 마음이 들었나요?','위로, 찔림, 기쁨, 저항감… 있는 그대로 적어도 괜찮습니다.'],
+ ['life','이 말씀이 지금 내 삶의 어떤 문제와 연결되나요?','관계, 일과 사역, 몸과 마음, 공동체…'],
+ ['challenge','말씀이 내게 주는 도전은 무엇인가요?','머뭇거리게 되는 부분이 있다면 그것이 도전일 수 있습니다.'],
+ ['decision','오늘의 구체적인 결단은 무엇인가요?','작고 분명하게 — 누구에게, 언제, 무엇을.'],
+ ['prayer','이 묵상을 기도로 올린다면 무엇을 구하겠습니까?','기도제목을 한두 줄로 적어 보세요.']];
+const QL={god:'만난 하나님',insight:'깨달음',feel:'마음',life:'삶과의 연결',challenge:'도전',decision:'결단',prayer:'기도제목',writtenPrayer:'쓰는 기도',director:'영적지도자와 나눌 것'};
+const REC=[['시편 23편','나의 목자'],['시편 46:1-11','가만히 있어 알라'],['시편 139:1-12','나를 아시는 주님'],['이사야 40:27-31','새 힘을 얻으리니'],['마태복음 11:25-30','쉼을 주시는 분'],['마가복음 1:32-39','한적한 곳의 기도'],['누가복음 10:38-42','한 가지만으로 족하다'],['요한복음 15:1-11','내 안에 거하라'],['로마서 8:26-28','탄식하며 기도하시는 성령'],['고린도후서 12:7-10','약할 때 강함'],['빌립보서 4:4-9','염려 대신 기도'],['열왕기상 19:1-13','세미한 소리'],['시편 42편','낙심한 영혼에게'],['예레미야애가 3:19-26','아침마다 새로운 자비'],['요한복음 21:15-19','나를 사랑하느냐'],['마태복음 6:25-34','먼저 그 나라를'],['갈라디아서 2:20','내 안에 사시는 그리스도'],['시편 63:1-8','주를 갈망하는 영혼'],['히브리서 12:1-3','예수를 바라보자'],['요한일서 4:7-12','사랑은 하나님께 속한 것'],['이사야 6:1-8','나를 보내소서'],['요한복음 20:19-23','보냄 받은 공동체'],['사도행전 2:42-47','함께 떡을 떼는 교회'],['마태복음 5:1-12','복 있는 사람'],['누가복음 15:11-24','돌아온 아들'],['창세기 32:22-31','얍복강의 씨름'],['출애굽기 3:1-12','떨기나무 앞에서'],['룻기 1:15-18','함께 가는 길'],['미가 6:6-8','공의와 인자와 겸손'],['요한복음 4:5-15','생수를 주시는 분']];
+const doy=()=>{const d=new Date(),s=new Date(d.getFullYear(),0,0);return Math.floor((d-s)/864e5)};
+const recToday=()=>REC[doy()%REC.length];
+
+const SAY=[
+ {w:'안토니우스',t:'마음이 무겁고 생각이 어지러워 “주님, 구원받고 싶은데 생각들이 저를 놓아주지 않습니다” 하고 기도하던 안토니우스는, 자기와 꼭 닮은 이가 앉아서 일하다 일어나 기도하고, 다시 앉아 일하는 모습을 보았다. 그리고 한 음성을 들었다. “이렇게 하라. 그러면 살리라.”',r:['hard','lazy']},
+ {w:'모세 압바',t:'한 형제가 가르침을 구하자 모세 압바가 말했다. “가서 네 방에 앉아 있어라. 그 방이 네게 모든 것을 가르쳐 줄 것이다.”',r:['lazy','busy']},
+ {w:'포이멘 압바',t:'물은 본래 부드럽고 돌은 단단하다. 그러나 물방울이 쉬지 않고 떨어지면 돌에도 구멍이 난다. 하나님의 말씀도 그러하여, 자주 듣는 사람의 굳은 마음을 마침내 열어 준다.',r:['forgot','busy','lazy']},
+ {w:'신클레티카 암마',t:'몸이 아파 서서 기도하고 찬송하지 못한다고 슬퍼하지 말라. 이런 일들도 우리를 정결하게 하는 데 쓰인다. 병중에 마음을 지키고 하나님께 감사의 노래를 올리는 것, 그것이 큰 수행이다.',r:['sick']},
+ {w:'시소에스 압바',t:'한 형제가 “넘어졌습니다. 어떻게 해야 합니까?” 하고 묻자, 압바가 말했다. “다시 일어나라.” “일어났다가 또 넘어졌습니다.” “또 일어나라.” “언제까지 그래야 합니까?” “네 삶이 끝나는 날까지.”',r:['forgot','hard']},
+ {w:'마카리우스 압바',t:'기도에는 많은 말이 필요 없다. 손을 펴고 “주님, 원하시는 대로, 아시는 대로 자비를 베푸소서” 하라. 싸움이 거세지면 “주님, 도와주소서” 하라. 그분은 무엇이 유익한지 아시고 자비를 베푸신다.',r:['hard','sick','busy']},
+ {w:'요한 콜로보스',t:'스승이 마른 막대기를 땅에 꽂고 날마다 물을 주라 했다. 요한은 먼 곳에서 물을 길어 삼 년을 부었고, 마침내 막대기에 싹이 나고 열매가 맺혔다. 스승은 그 열매를 형제들에게 나누며 말했다. “와서 순종의 열매를 먹으라.”',r:['forgot','lazy']},
+ {w:'안토니우스',t:'원수가 펼쳐 놓은 덫이 온 땅을 덮은 것을 보고 안토니우스가 탄식했다. “누가 이것을 피할 수 있겠습니까?” 그러자 한 음성이 들렸다. “겸손이다.”',r:['hard']},
+ {w:'아르세니우스 압바',t:'“사람들을 피하라, 침묵하라, 고요하라. 이것이 죄 없음의 뿌리다.” — 분주함 속에서 그는 이 세 마디로 마음의 골방을 지켰다.',r:['busy']},
+ {w:'요셉 압바',t:'롯 압바가 말했다. “힘닿는 대로 작은 규칙을 지키고, 금식하고, 기도하고, 묵상하며 고요히 지냅니다. 무엇을 더 해야 합니까?” 요셉 압바가 일어나 두 손을 하늘로 펴자 손가락이 등불처럼 타올랐다. “원한다면, 온전히 불꽃이 되라.”',r:['lazy']}];
+
+const R={
+ hard:{l:'힘들어서',h:'힘든 마음을 하나님 앞에 펼쳐 봅니다',m:'오늘 묵상하지 못한 나도 여전히 하나님의 사랑 안에 있습니다. 먼저 이 무거운 마음이 어디에서 왔는지 천천히 살펴보아요.',
+  q:['이 힘든 마음은 언제, 무엇과 함께 시작되었나요?','지금 이 마음은 나를 하나님께로 이끄나요, 하나님에게서 멀어지게 하나요?','하나님께 한 문장으로 말씀드린다면 무엇이라고 하겠어요?'],
+  t:[['이냐시오 로욜라','『영신수련』 영의 분별 규칙(제1주간)','하나님이 멀게 느껴지고 마음이 가라앉는 때를 그는 ‘황폐’라 불렀습니다. 그런 때에는 중요한 결정을 바꾸지 말고, 오히려 기도를 조금 더 붙들며, 위로의 때가 다시 온다는 것을 기억하라고 권합니다.'],
+     ['존 웨슬리','설교 「광야의 상태」, 「여러 가지 시험으로 인한 근심」','웨슬리는 믿음을 잃어 생기는 ‘광야의 상태’와, 믿음은 그대로인데 시련 속에서 마음이 무거운 ‘근심’을 구별했습니다. 무거운 마음 그 자체가 믿음이 없다는 증거는 아닙니다.'],
+     ['헨리 나우웬','『이는 내 사랑하는 자요』(Life of the Beloved)','나우웬은 우리의 정체성이 성취나 감정이 아니라 ‘사랑받는 자’라는 하나님의 부르심에 있다고 말합니다. 힘든 날에 읽기 좋은 짧은 책입니다.'],
+     ['마더 테레사','『와서 나의 빛이 되어라』(Come Be My Light)','그의 편지들은 오랜 영적 어둠 속에서도 날마다 작은 사랑의 일을 이어 간 신실함을 보여 줍니다. 느낌이 없어도 자리를 지키는 것 또한 응답입니다.']],
+  s:['3분 예수기도','jesus'],care:true},
+ sick:{l:'아파서',h:'몸이 아플 때, 쉬는 것도 신실함입니다',m:'오늘은 길게 하지 않아도 괜찮습니다. 증상이 심하다면 진료와 쉼이 먼저입니다. 숨 쉬듯 짧은 기도 한 줄로도 하나님과 이어질 수 있어요.',
+  q:['지금 내 몸이 내게 무엇을 말하고 있나요?','아픔 가운데 하나님께 가장 바라는 것은 무엇인가요?','오늘 도움을 청할 수 있는 사람은 누구인가요?'],
+  t:[['헨리 나우웬','『상처 입은 치유자』','나우웬은 우리의 상처와 연약함이 오히려 하나님과 이웃을 만나는 자리가 될 수 있다고 말합니다.'],
+     ['마더 테레사','A Simple Path (단순한 길)','큰 일이 아니라 작은 일을 큰 사랑으로 — 오늘 할 수 있는 가장 작은 기도 한 줄이면 충분합니다.'],
+     ['존 웨슬리','『원시 의학』(Primitive Physic, 1747)','웨슬리는 몸을 돌보는 일도 하나님께 맡은 청지기 직분으로 여겨, 이웃을 위한 가정 의학서까지 펴냈습니다. 몸을 돌보는 쉼도 경건의 일부입니다.']],
+  s:['1분 호흡기도','jesus']},
+ lazy:{l:'귀찮아요',h:'귀찮음에 이름을 붙여 보아요',m:'솔직하게 말한 것만으로도 분별은 이미 시작되었습니다. 옛 수도자들은 기도가 메마르고 모든 것이 귀찮아지는 이 상태를 ‘아케디아(acedia)’라 부르며, 누구나 겪는 싸움으로 보았습니다.',
+  q:['귀찮음 아래에는 어떤 마음이 있나요? (피곤, 실망, 메마름, 바쁨…)','묵상이 언제부터 의무처럼 느껴졌나요?','오늘 단 5분이라면 무엇을 할 수 있을까요?'],
+  t:[['이냐시오 로욜라','『영신수련』 영의 분별 규칙','끌려가는 방향과 반대로 아주 작게 움직이라(agere contra)고 권합니다. 하기 싫은 날, 평소보다 딱 5분만 더 머물러 보는 것이 바로 그 실천입니다.'],
+     ['존 웨슬리','설교 「은총의 수단」','기도와 성경 읽기와 성찬은 느낌이 있을 때만 하는 일이 아니라, 하나님이 은혜를 주시겠다고 정하신 통로입니다. 메마른 날에도 그 자리에 가서 기다리는 것입니다.'],
+     ['헨리 나우웬','『영적 발돋움』(Reaching Out)','외로움에서 고독으로, 마음의 빈 공간을 하나님께 내어드리는 여정을 다룹니다. 메마른 시기에 길잡이가 되는 책입니다.']],
+  s:['5분 말씀묵상기도','lectio']},
+ busy:{l:'바빠서',h:'바쁨 한가운데 마음의 골방을 찾아요',m:'바쁨은 하나님이 계시지 않는 자리가 아니라, 하나님을 기억할 틈이 좁아진 자리입니다. 오늘 하루 속에서 그분을 다시 찾아보아요.',
+  q:['오늘 나를 가장 바쁘게 한 것은 무엇인가요?','그 일들 속에서 하나님은 어디에 계셨나요?','내일 묵상을 위해 비워 둘 수 있는 10분은 언제인가요?'],
+  t:[['헨리 나우웬','『마음의 길』(The Way of the Heart)','사막 교부들에게서 고독·침묵·기도를 배우는 짧은 책입니다. 바쁜 사역자를 위해 쓰였습니다.'],
+     ['존 웨슬리','설교 「시간을 구속함」','시간도 하나님께 맡은 것이니, 분주함 속에서도 하루의 시간을 하나님께 드리는 청지기로 살라고 권합니다.'],
+     ['마더 테레사','A Simple Path (단순한 길)','그에게 일과 기도는 둘이 아니었습니다. 지금 하는 일을 하나님께 드리는 짧은 기도로 시작해 보세요.']],
+  s:['3분 침묵기도','silence']},
+ forgot:{l:'까먹었어요',h:'잊은 것을 알아차린 지금이 은혜의 순간입니다',m:'자책할 필요는 없습니다. 다시 돌아오는 것, 그것이 영성훈련의 전부일 때가 많습니다.',
+  q:['오늘 하루 하나님을 떠올린 순간이 있었나요?','묵상을 붙일 수 있는 일상의 습관은 무엇인가요? (출근길, 첫 커피…)','매일 같은 시간을 정한다면 언제가 좋을까요?'],
+  t:[['존 웨슬리','‘메소디스트’라는 이름','옥스퍼드 시절 규칙적으로 기도하고 성경을 읽는 그들의 ‘방법(method)’ 때문에 붙은 별명입니다. 은혜는 정한 시간과 습관을 통해서도 흘러옵니다.'],
+     ['이냐시오 로욜라','의식성찰(Examen)','하루를 돌아보며 하나님이 함께하신 순간을 찾는 짧은 기도입니다. 잊은 날의 저녁에도 할 수 있습니다.'],
+     ['마더 테레사','A Simple Path (단순한 길)','작은 일에 충실하라. 매일 같은 시간의 작은 자리가 쌓여 삶이 됩니다.']],
+  s:['지금 말씀묵상 시작','text']}};
+
+const PR={
+ silence:['침묵기도','고요히 머무르기',`편안히 앉아 “주님, 제가 여기 있습니다”라고 한 번 고백하세요. 생각이 떠오르면 붙잡지 말고 흘려보낸 뒤, 짧은 한 단어(예: ‘아바’, ‘주님’)로 부드럽게 돌아옵니다.`],
+ examen:['성찰기도','하루를 돌아보기','이냐시오의 의식성찰. 다섯 걸음으로 하루를 하나님과 함께 돌아봅니다.'],
+ jesus:['예수기도','호흡과 함께','숨을 들이쉬며 앞 구절을, 내쉬며 뒷 구절을 마음으로 드립니다. 원의 움직임에 숨을 맞춰 보세요.'],
+ lectio:['말씀묵상기도','렉시오 디비나','오늘의 본문을 천천히 네 번 읽으며, 말씀이 기도가 되게 합니다.'],
+ write:['쓰는 기도','글로 드리는 기도','하나님께 편지를 쓰듯 적어 보세요. 적은 기도는 나의 기록에만 저장됩니다.']};
+const EX=[['감사','오늘 받은 선물 하나를 떠올리고 감사하세요.'],['빛을 구함','“성령님, 오늘 하루를 주님의 눈으로 보게 하소서.”'],['돌아봄','아침부터 지금까지 천천히 되짚으며, 마음이 하나님께 가까웠던 때와 멀었던 때를 살핍니다.'],['용서를 구함','돌아보며 드러난 것을 있는 그대로 내어놓고 용서를 구합니다.'],['내일을 향해','내일 필요한 은혜를 구하고, 주기도문으로 마칩니다.']];
+const LX=[['읽기 (Lectio)','본문을 소리 내어 천천히 읽고, 마음에 머무는 단어나 구절 하나를 붙잡으세요.'],['묵상 (Meditatio)','다시 읽으며 그 단어를 되새깁니다. 왜 이 말씀이 마음에 머물렀을까요?'],['기도 (Oratio)','세 번째로 읽고, 떠오른 마음을 하나님께 말씀드립니다.'],['관상 (Contemplatio)','마지막으로 읽은 뒤, 아무 말 없이 하나님 앞에 잠시 머뭅니다.']];
+
+/* ───── 상태와 저장 ───── */
+const S={tab:'today',scr:'ask',hist:[],q:0,step:0,reason:null,pr:null,entry:{},list:[],members:[],names:{},note:''};
+const local={
+ async get(d){try{return JSON.parse(localStorage.getItem('sd:'+d)||'null')}catch(e){return null}},
+ async set(d,o){try{localStorage.setItem('sd:'+d,JSON.stringify(o))}catch(e){}},
+ async list(){const o=[];try{for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(k&&k.startsWith('sd:'))o.push(JSON.parse(localStorage.getItem(k)))}}catch(e){}return o}};
+let store=local,db=null,uid=null,U=null,remoteOK=false;
+const remote={
+ async get(d){const s=await db.collection('data/users/'+uid).doc(d).get();return s.exists?s.data():null},
+ async set(d,o){await db.collection('data/users/'+uid).doc(d).set(o)},
+ async list(){const s=await db.collection('data/users/'+uid).get();return s.docs.map(x=>x.data())}};
+let chain=Promise.resolve(),mchain=Promise.resolve();
+const clone=o=>JSON.parse(JSON.stringify(o||{}));
+function save(patch){
+ Object.assign(S.entry,patch||{},{date:T,updated:Date.now()});
+ const snap=clone(S.entry);
+ const i=S.list.findIndex(e=>e&&e.date===T);if(i>=0)S.list[i]=snap;else S.list.push(snap);
+ chain=chain.then(()=>store.set(T,snap)).catch(()=>{if(store===remote){store=local;local.set(T,snap);toast('이 기기에만 저장했어요 (저장 권한 확인 필요)')}});
+ header();
+}
+let myM={};
+function member(patch){
+ if(!remoteOK)return;
+ Object.assign(myM,patch);const snap=clone(myM);
+ mchain=mchain.then(()=>db.collection('members').doc(uid).set(snap)).catch(()=>toast('공동체에 나누지 못했어요'));
+}
+function setStatus(st){save({status:st});member({date:T,status:st,streak:streak()})}
+
+/* ───── 공통 ───── */
+function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(toast.h);toast.h=setTimeout(()=>t.classList.remove('on'),2600)}
+function streak(){const done=new Set(S.list.filter(e=>e&&e.status==='done').map(e=>e.date));let n=0,d=new Date();if(!done.has(ymd(d)))d.setDate(d.getDate()-1);while(done.has(ymd(d))){n++;d.setDate(d.getDate()-1)}return n}
+function header(){const d=new Date();$('#dt').textContent=d.getFullYear()+'년 '+(d.getMonth()+1)+'월 '+d.getDate()+'일 '+'일월화수목금토'[d.getDay()]+'요일';$('#sk').textContent=streak()}
+{let r='';for(let i=0;i<9;i++){const a=Math.PI*(i+1)/10;r+=`<line x1="${340-Math.cos(a)*52}" y1="${64-Math.sin(a)*52}" x2="${340-Math.cos(a)*68}" y2="${64-Math.sin(a)*68}"/>`}$('#rays').innerHTML=r}
+function go(s,keep){if(!keep)S.hist.push(S.scr);S.scr=s;stopTimers();render();window.scrollTo({top:0,behavior:'smooth'})}
+const back=()=>S.hist.length?`<button class="b ghost back" data-a="back">← 이전</button>`:'';
+function gcal(dt,daily){const f=d=>d.getFullYear()+pad(d.getMonth()+1)+pad(d.getDate())+'T'+pad(d.getHours())+pad(d.getMinutes())+'00';const e=new Date(dt.getTime()+15*6e4);let tz='';try{tz=Intl.DateTimeFormat().resolvedOptions().timeZone}catch(x){}
+ return 'https://calendar.google.com/calendar/render?action=TEMPLATE&text='+encodeURIComponent('말씀묵상의 자리')+'&dates='+f(dt)+'/'+f(e)+'&details='+encodeURIComponent('오늘의 말씀묵상과 기도 시간입니다.')+(tz?'&ctz='+encodeURIComponent(tz):'')+(daily?'&recur='+encodeURIComponent('RRULE:FREQ=DAILY'):'')}
+const hm=iso=>{const d=new Date(iso);return pad(d.getHours())+':'+pad(d.getMinutes())};
+
+/* ───── 화면: 오늘의 자리 ───── */
+const V={
+ ask:()=>`<section class="card"><p class="kicker">오늘의 첫 질문</p><h2>오늘 말씀묵상을 하셨나요?</h2><p class="lead">어떤 답이든 괜찮습니다. 지금 있는 자리에서 하나님께로 한 걸음 안내해 드릴게요.</p>
+  <div class="btns"><button class="b big s" data-a="yes">네, 했어요</button><button class="b big" data-a="no">아직이요</button></div></section>${hubCard()}`,
+ start:()=>`<section class="card">${back()}<h2>지금 시작하시겠어요?</h2><p class="lead">10분이면 충분합니다. 본문을 읽고, 몇 가지 질문으로 말씀을 되새긴 뒤 기도로 이어갑니다.</p>
+  <div class="btns"><button class="b big s" data-a="go" data-v="text">네, 지금 할게요</button><button class="b big" data-a="go" data-v="why">지금은 어려워요</button></div></section>`,
+ text:()=>{const r=recToday();const m=S.entry.mode;return `<section class="card">${back()}<p class="kicker">말씀묵상의 자리</p><h2>어떤 본문으로 묵상할까요?</h2>
+  <div class="grid"><button class="opt" data-a="mode" data-v="free" aria-pressed="${m==='free'}"><b>자율 본문</b><span>지금 읽고 있는 성경이나 마음에 둔 본문</span></button>
+  <button class="opt" data-a="mode" data-v="rec" aria-pressed="${m==='rec'}"><b>오늘의 추천 본문</b><span>${esc(r[0])} · ${esc(r[1])}</span></button></div>
+  ${m==='free'?`<label class="f" for="passage">본문</label><input type="text" id="passage" data-k="passage" placeholder="예: 요한복음 15:1-11" value="${esc(S.entry.passage)}">`:''}
+  ${m==='rec'?`<div class="verse"><b>${esc(r[0])}</b>${esc(r[1])}</div>`:''}
+  ${m?`<p class="note">성경을 펴서 본문을 천천히 두 번 읽어 주세요. 처음엔 전체 흐름을, 두 번째엔 마음에 머무는 단어를 찾으며 읽습니다.</p><div class="btns"><button class="b big p" data-a="read">다 읽었어요 — 묵상 질문으로</button></div>`:''}</section>`},
+ reflect:()=>{const [k,q,h]=QS[S.q];return `<section class="card">${back()}<div class="prog">${QS.map((_,i)=>`<i class="${i<=S.q?'on':''}"></i>`).join('')}</div>
+  <p class="kicker">공동 질문 ${S.q+1} / ${QS.length}${S.entry.passage?' · '+esc(S.entry.passage):''}</p><h2>${q}</h2><p class="lead">${h}</p>
+  ${S.q===0&&!S.entry.passage?`<label class="f" for="passage">오늘 묵상한 본문</label><input type="text" id="passage" data-k="passage" placeholder="예: 시편 23편" value="">`:''}
+  <label class="f" for="ans">나의 묵상</label><textarea id="ans" data-k="${k}">${esc(S.entry[k])}</textarea>
+  <div class="btns">${S.q>0?`<button class="b" data-a="qprev">이전 질문</button>`:''}<button class="b big p" data-a="qnext">${S.q<QS.length-1?'다음 질문':'기도로 이어가기'}</button></div></section>`},
+ prayc:()=>`<section class="card">${back()}<p class="kicker">기도의 자리</p><h2>어떤 기도로 머물까요?</h2><p class="lead">${S.entry.prayer?'오늘의 기도제목: '+esc(S.entry.prayer):'지금 마음에 맞는 기도를 하나 골라 보세요.'}</p>
+  <div class="grid">${Object.entries(PR).map(([k,v])=>`<button class="opt" data-a="pray" data-v="${k}"><b>${v[0]}</b><span>${v[1]}</span></button>`).join('')}</div></section>`,
+ pray:()=>{const k=S.pr,v=PR[k];let body='';
+  if(k==='silence')body=`<div class="timer" id="tm">${pad(S.min||5)}:00</div><div class="btns" style="justify-content:center">${[3,5,10,20].map(n=>`<button class="b" data-a="min" data-v="${n}" aria-pressed="${(S.min||5)===n}">${n}분</button>`).join('')}</div><div class="btns" style="justify-content:center"><button class="b p" data-a="tstart">시작</button></div>`;
+  if(k==='jesus')body=`<div class="breath"><div class="c"></div><div class="t" id="bt">주 예수 그리스도, 하나님의 아들이시여</div></div><p class="note" style="text-align:center" id="bc">들숨에 앞 구절, 날숨에 “죄인인 저를 불쌍히 여기소서”</p>`;
+  if(k==='examen'||k==='lectio'){const L=k==='examen'?EX:LX;const [t,d]=L[S.step];body=`<div class="prog">${L.map((_,i)=>`<i class="${i<=S.step?'on':''}"></i>`).join('')}</div>${k==='lectio'&&S.entry.passage?`<div class="verse"><b>${esc(S.entry.passage)}</b></div>`:''}<h3>${t}</h3><p>${d}</p><div class="btns">${S.step>0?`<button class="b" data-a="sprev">이전</button>`:''}${S.step<L.length-1?`<button class="b p" data-a="snext">다음 걸음</button>`:''}</div>`}
+  if(k==='write')body=`<label class="f" for="wp">주님께</label><textarea id="wp" data-k="writtenPrayer" style="min-height:200px" placeholder="주님, …">${esc(S.entry.writtenPrayer)}</textarea>`;
+  return `<section class="card">${back()}<p class="kicker">기도의 자리 · ${v[1]}</p><h2>${v[0]}</h2><p class="lead">${v[2]}</p>${body}
+  <div class="btns"><button class="b big s" data-a="prayed">기도를 마쳤어요</button></div></section>`},
+ close:()=>`<section class="card">${back()}<p class="kicker">개인기도 및 실천</p><h2>오늘의 결단을 삶으로</h2>
+  ${S.entry.decision?`<div class="verse"><b>나의 결단</b>${esc(S.entry.decision)}</div>`:`<label class="f" for="dc">오늘 실천할 한 가지</label><input type="text" id="dc" data-k="decision" value="">`}
+  <label class="f" for="dir">영적지도자와 나누고 싶은 것 (선택)</label><textarea id="dir" data-k="director" style="min-height:90px" placeholder="묵상 중 분별이 필요했던 마음, 질문…">${esc(S.entry.director)}</textarea>
+  <label class="f" for="rq">공동체에 기도제목 나누기 (선택)</label><input type="text" id="rq" data-k="shareReq" placeholder="지체들이 함께 기도할 수 있도록 한 줄로" value="${esc(S.entry.shareReq)}">
+  <p class="note">묵상 내용은 나만 볼 수 있어요. 공동체에는 오늘의 완료 여부와 직접 나눈 기도제목만 보입니다.</p>
+  <div class="btns"><button class="b big s" data-a="finish">오늘의 자리를 마칩니다</button></div></section>`,
+ done:()=>{const e=S.entry;return `<section class="card"><p class="kicker">오늘의 자리를 지켰습니다</p><h2>주님과 함께한 하루를 축복합니다</h2>
+  ${e.passage?`<div class="verse"><b>${esc(e.passage)}</b>${esc(e.god||'')}</div>`:''}
+  ${e.decision?`<p><b>결단</b> · ${esc(e.decision)}</p>`:''}${e.prayer?`<p><b>기도제목</b> · ${esc(e.prayer)}</p>`:''}
+  <div class="btns"><button class="b p" data-a="go" data-v="prayc">기도의 자리로 다시</button><button class="b" data-a="tab" data-v="comm">공동체 보기</button><button class="b" data-a="edit">묵상 고치기</button></div></section>${hubCard()}`},
+ why:()=>`<section class="card">${back()}<p class="kicker">괜찮아요</p><h2>오늘은 어려운가요? 이유는요?</h2><p class="lead">이유를 고르면 그 마음을 분별할 수 있는 글과 사막 교부들의 금언을 안내해 드릴게요.</p>
+  <div class="grid">${Object.entries(R).map(([k,v])=>`<button class="opt" data-a="reason" data-v="${k}" aria-pressed="${S.entry.reason===k}"><b>${v.l}</b></button>`).join('')}</div>
+  <h3 style="margin-top:26px">언제 가능할까요?</h3><p class="lead" style="margin-bottom:8px">그 시간에 알려 드릴게요.</p>
+  <div class="btns" style="margin-top:0">${[10,30,60].map(n=>`<button class="b" data-a="remind" data-v="${n}">${n<60?n+'분 뒤':'1시간 뒤'}</button>`).join('')}</div>
+  <label class="f" for="at">시간 지정</label><div class="btns" style="margin-top:0"><input type="time" id="at" style="flex:1 1 140px"><button class="b p" data-a="remindAt">이 시간에 알림</button></div>
+  ${S.entry.remindAt?remindBox():''}</section>`,
+ discern:()=>{const k=S.reason;if(!k)return pickReason();const r=R[k];const say=SAY.map((s,i)=>[s,i]).filter(([s])=>s.r.includes(k));const off=(S.sayOff||0)%say.length;const pick=[say[off],say[(off+1)%say.length]].filter((x,i,a)=>a.indexOf(x)===i);
+  return `<section class="card">${back()}<p class="kicker">분별 · ${r.l}</p><h2>${r.h}</h2><p>${r.m}</p>
+  <h3 style="margin-top:20px">마음을 살피는 질문</h3><ul class="qs">${r.q.map(x=>`<li>${x}</li>`).join('')}</ul>
+  <label class="f" for="dn">떠오르는 것을 적어 보세요</label><textarea id="dn" data-k="discernNote" style="min-height:100px">${esc(S.entry.discernNote)}</textarea>
+  ${r.care?`<p class="note">이 무게가 오래 이어지거나 혼자 감당하기 어렵다면, 목회자나 영적지도자, 필요하면 상담 전문가와 꼭 나누세요.</p>`:''}</section>
+  <section class="card"><p class="kicker">영적 스승들의 안내</p>${r.t.map(([w,s,b])=>`<div class="teacher"><b>${w}</b><span class="src">${s}</span><p>${b}</p></div>`).join('')}</section>
+  <section class="card"><p class="kicker">사막 교부들의 금언</p>${pick.map(([s])=>`<div class="saying"><p>${s.t}</p><small>— ${s.w}</small></div>`).join('')}
+  <p class="note">『사막 교부들의 금언』(Apophthegmata Patrum)의 이야기를 현대어로 풀어 옮겼습니다.</p>${say.length>2?`<div class="btns"><button class="b ghost" data-a="moresay">다른 금언 보기</button></div>`:''}</section>
+  <section class="card"><h3>이제 어디로 갈까요?</h3><div class="btns"><button class="b big s" data-a="step" data-v="${r.s[1]}">${r.s[0]}</button><button class="b" data-a="go" data-v="text">말씀묵상의 자리로</button><button class="b" data-a="go" data-v="prayc">기도의 자리로</button></div></section>`},
+ later:()=>`<section class="card"><p class="kicker">약속한 자리</p><h2>${S.entry.remindAt?hm(S.entry.remindAt)+'에 다시 만나요':'오늘은 쉬어 가도 괜찮아요'}</h2><p class="lead">이 페이지가 열려 있으면 그 시간에 알려 드려요. 휴대폰 알림이 필요하면 캘린더에 추가하세요.</p>
+  ${S.entry.remindAt?remindBox():''}<div class="btns"><button class="b big s" data-a="go" data-v="text">지금 시작하기</button>${S.entry.reason?`<button class="b" data-a="reason" data-v="${S.entry.reason}">분별의 글 다시 보기</button>`:''}</div></section>${hubCard()}`};
+function remindBox(){const d=new Date(S.entry.remindAt);return `<div class="verse" style="margin-top:18px"><b>${hm(S.entry.remindAt)} 알림 예약됨</b><a class="b" style="margin-top:8px" href="${esc(gcal(d,false))}" target="_blank" rel="noopener">구글 캘린더에 추가</a> <a class="b ghost" href="${esc(gcal(d,true))}" target="_blank" rel="noopener">매일 이 시간으로 추가</a></div>`}
+function pickReason(){return `<section class="card">${back()}<p class="kicker">영적분별</p><h2>지금 마음은 어떤가요?</h2><div class="grid">${Object.entries(R).map(([k,v])=>`<button class="opt" data-a="disc" data-v="${k}"><b>${v.l}</b></button>`).join('')}</div></section>`}
+function hubCard(){return `<section class="card"><h3>어디로 안내할까요?</h3><div class="grid"><button class="opt" data-a="go" data-v="text"><b>말씀묵상의 자리로</b><span>자율·추천 본문과 공동 질문</span></button><button class="opt" data-a="go" data-v="prayc"><b>기도의 자리로</b><span>침묵·성찰·예수기도·렉시오·쓰는 기도</span></button><button class="opt" data-a="hubdisc"><b>영적분별이 필요해요</b><span>마음 살피기와 교부들의 금언</span></button></div></section>`}
+
+/* ───── 화면: 공동체 / 기록 ───── */
+function comm(){
+ if(!remoteOK)return `<section class="card"><p class="kicker">공동체</p><h2>함께 걷는 자리</h2><p>공동체 기능은 이 앱을 공동체에 공유한 뒤, 각자 로그인한 상태로 열면 작동합니다. 지금은 이 기기에만 기록이 저장되고 있어요.</p></section>`;
+ const M=S.members.filter(m=>m.date===T);const done=M.filter(m=>m.status==='done').length;
+ const reqs=S.members.filter(m=>m.req&&m.req.text&&m.req.date>=ymd(new Date(Date.now()-3*864e5)));
+ const prayedBy=id=>S.members.filter(m=>m.prayed&&m.prayed.date===T&&(m.prayed.ids||[]).includes(id)).length;
+ const mine=(myM.prayed&&myM.prayed.date===T?myM.prayed.ids:[])||[];
+ const nm=id=>id===uid?'나':(S.names[id]||'함께하는 지체');const lab={done:'묵상 완료',later:'나중에',praying:'기도 중'};
+ return `<section class="card"><p class="kicker">오늘의 공동체</p><div style="display:flex;align-items:baseline;gap:10px"><span class="big-n">${done}</span><span>명이 오늘 말씀 앞에 머물렀어요 · 전체 ${S.members.length}명</span></div>
+  <div style="margin-top:12px">${M.length?M.map(m=>`<div class="row"><span>${esc(nm(m.id))}</span><span class="pill ${m.status==='done'?'done':''}">${esc(lab[m.status]||'')}${m.streak?' · '+esc(m.streak)+'일':''}</span></div>`).join(''):'<p class="note">오늘 아직 기록한 지체가 없어요. 첫 자리를 열어 주세요.</p>'}</div></section>
+  <section class="card"><p class="kicker">서로를 위한 기도</p><h3>기도제목</h3>
+  ${reqs.length?reqs.map(m=>`<div class="row"><div><b>${esc(nm(m.id))}</b><div>${esc(m.req.text)}</div><span class="note">${esc(m.req.date)} · ${prayedBy(m.id)}명이 함께 기도</span></div>${m.id!==uid?`<button class="b ${mine.includes(m.id)?'s':''}" data-a="amen" data-v="${esc(m.id)}">${mine.includes(m.id)?'기도했어요':'함께 기도'}</button>`:''}</div>`).join(''):'<p class="note">아직 나눈 기도제목이 없어요.</p>'}
+  <label class="f" for="myreq">나의 기도제목</label><div class="btns" style="margin-top:0"><input type="text" id="myreq" style="flex:1 1 220px" value="${esc(myM.req&&myM.req.text)}" placeholder="한 줄로 나누기"><button class="b p" data-a="postreq">나누기</button></div></section>`}
+function rec(){
+ const by={};S.list.forEach(e=>{if(e&&e.date)by[e.date]=e});const ds=[];for(let i=13;i>=0;i--){const d=new Date();d.setDate(d.getDate()-i);ds.push(ymd(d))}
+ const L=S.list.filter(e=>e&&e.date).sort((a,b)=>b.date.localeCompare(a.date));const dir=L.filter(e=>e.director);
+ return `<section class="card"><p class="kicker">지난 2주</p><div class="days">${ds.map(d=>`<i class="${by[d]?esc(by[d].status||''):''} ${d===T?'today':''}" title="${d}"></i>`).join('')}</div>
+  <p class="note">● 묵상 완료 ◐ 나중으로 미룸 · 현재 ${streak()}일 연속</p>
+  <div class="btns"><a class="b" href="${esc(gcal(new Date(new Date().setHours(6,0,0,0)+864e5),true))}" target="_blank" rel="noopener">매일 아침 6시 알림을 캘린더에</a></div></section>
+  ${dir.length?`<section class="card"><p class="kicker">영적지도자와의 만남</p><h3>나누고 싶은 것</h3>${dir.map(e=>`<div class="row"><span>${esc(e.director)}</span><span class="pill">${esc(e.date.slice(5))}</span></div>`).join('')}</section>`:''}
+  <section class="card"><p class="kicker">묵상 일지</p>${L.length?L.map(e=>`<details class="e"><summary>${esc(e.date)} · ${esc(e.passage||(e.status==='done'?'묵상':'—'))} <span class="pill ${e.status==='done'?'done':''}">${e.status==='done'?'완료':e.status==='later'?'나중에':'기록'}</span></summary><dl>${Object.keys(QL).filter(k=>e[k]).map(k=>`<dt>${QL[k]}</dt><dd>${esc(e[k])}</dd>`).join('')}${e.reason&&R[e.reason]?`<dt>어려웠던 이유</dt><dd>${R[e.reason].l}${e.discernNote?' — '+esc(e.discernNote):''}</dd>`:''}</dl></details>`).join(''):'<p class="note">아직 기록이 없어요. 오늘의 자리에서 시작해 보세요.</p>'}</section>`}
+
+function render(){
+ document.querySelectorAll('.tabs button').forEach(b=>b.setAttribute('aria-selected',b.dataset.v===S.tab));
+ $('#app').innerHTML=S.tab==='today'?(V[S.scr]||V.ask)():S.tab==='comm'?comm():rec();
+ if(S.tab==='today'&&S.scr==='pray'&&S.pr==='jesus')startBreath();
+ if(S.tab==='comm')resolveNames();
+}
+
+/* ───── 타이머·호흡 ───── */
+let iv=null;function stopTimers(){clearInterval(iv);iv=null}
+function startBreath(){stopTimers();let inh=true,n=0;iv=setInterval(()=>{inh=!inh;if(inh)n++;const t=$('#bt');if(!t){stopTimers();return}t.textContent=inh?'주 예수 그리스도, 하나님의 아들이시여':'죄인인 저를 불쌍히 여기소서';$('#bc').textContent=n+'번 드렸습니다'},5500)}
+function startSilence(){stopTimers();let left=(S.min||5)*60;iv=setInterval(()=>{left--;const t=$('#tm');if(!t){stopTimers();return}t.textContent=pad(Math.floor(left/60))+':'+pad(left%60);if(left<=0){stopTimers();chime();t.textContent='아멘'}},1000)}
+function chime(){try{const a=new (window.AudioContext||window.webkitAudioContext)();[523,659,784].forEach((f,i)=>{const o=a.createOscillator(),g=a.createGain();o.frequency.value=f;o.connect(g);g.connect(a.destination);g.gain.setValueAtTime(0,a.currentTime+i*.35);g.gain.linearRampToValueAtTime(.15,a.currentTime+i*.35+.05);g.gain.exponentialRampToValueAtTime(.001,a.currentTime+i*.35+1.6);o.start(a.currentTime+i*.35);o.stop(a.currentTime+i*.35+1.7)})}catch(e){}}
+let rt=null;function schedule(){clearTimeout(rt);const at=S.entry.remindAt&&new Date(S.entry.remindAt);if(!at||S.entry.status==='done')return;const ms=at-Date.now();if(ms>0&&ms<864e5)rt=setTimeout(()=>{$('#bell').classList.add('on');chime()},ms)}
+function remind(at){save({remindAt:at.toISOString(),status:S.entry.status==='done'?'done':'later'});member({date:T,status:'later',streak:streak()});schedule();toast(hm(at.toISOString())+'에 알려 드릴게요');render()}
+
+/* ───── 이벤트 ───── */
+document.addEventListener('input',e=>{const k=e.target.dataset&&e.target.dataset.k;if(k)S.entry[k]=e.target.value});
+document.addEventListener('click',e=>{const el=e.target.closest('[data-a]');if(!el)return;const a=el.dataset.a,v=el.dataset.v;
+ switch(a){
+ case'tab':S.tab=v;stopTimers();render();break;
+ case'back':S.scr=S.hist.pop()||'ask';stopTimers();render();break;
+ case'go':S.tab='today';go(v);break;
+ case'yes':S.entry.mode=S.entry.mode||'free';S.q=0;go('reflect');break;
+ case'no':go('start');break;
+ case'mode':S.entry.mode=v;if(v==='rec')S.entry.passage=recToday()[0];else if(S.entry.passage===recToday()[0])S.entry.passage='';render();break;
+ case'read':save();S.q=0;go('reflect');break;
+ case'qnext':save();if(S.q<QS.length-1){S.q++;render()}else{save({status:S.entry.status==='done'?'done':'praying'});member({date:T,status:'praying',streak:streak()});go('prayc')}break;
+ case'qprev':S.q--;render();break;
+ case'pray':S.pr=v;S.step=0;save({prayerType:v});go('pray');break;
+ case'min':S.min=+v;render();break;
+ case'tstart':startSilence();break;
+ case'snext':S.step++;render();break;case'sprev':S.step--;render();break;
+ case'prayed':save();go('close');break;
+ case'finish':{const rq=(S.entry.shareReq||'').trim();setStatus('done');if(rq)member({req:{text:rq.slice(0,200),date:T}});clearTimeout(rt);S.hist=[];go('done',true);toast('오늘의 자리를 지켰습니다');break}
+ case'edit':S.q=0;go('reflect');break;
+ case'reason':S.reason=v;save({reason:v});S.sayOff=doy();S.tab='today';go('discern');break;
+ case'disc':S.reason=v;S.sayOff=doy();render();break;
+ case'hubdisc':S.reason=null;go('discern');break;
+ case'moresay':S.sayOff=(S.sayOff||0)+2;render();break;
+ case'step':if(v==='text')go('text');else{S.pr=v;S.step=0;go('pray')}break;
+ case'remind':remind(new Date(Date.now()+ +v*6e4));break;
+ case'remindAt':{const t=$('#at').value;if(!t){toast('시간을 골라 주세요');break}const [h,m]=t.split(':').map(Number);const d=new Date();d.setHours(h,m,0,0);if(d<new Date())d.setDate(d.getDate()+1);remind(d);break}
+ case'bellGo':$('#bell').classList.remove('on');S.tab='today';go('text');break;
+ case'bellSnooze':$('#bell').classList.remove('on');remind(new Date(Date.now()+6e5));break;
+ case'amen':{const ids=(myM.prayed&&myM.prayed.date===T?[...myM.prayed.ids]:[]);const i=ids.indexOf(v);i>=0?ids.splice(i,1):ids.push(v);member({prayed:{date:T,ids}});render();break}
+ case'postreq':{const t=$('#myreq').value.trim();member({req:t?{text:t.slice(0,200),date:T}:null,date:myM.date||T,status:myM.status||S.entry.status||''});toast(t?'기도제목을 나눴어요':'기도제목을 내렸어요');render();break}
+ }});
+
+/* ───── 시작 ───── */
+async function load(){
+ const e=await Promise.race([store.get(T).catch(()=>'__t'),new Promise(r=>setTimeout(()=>r('__t'),10000))]);
+ if(e==='__t'){store=local;S.entry=clone(await local.get(T));toast('기록을 불러오지 못해 이 기기에 저장합니다')}else S.entry=clone(e);
+ try{S.list=(await store.list()).map(clone)}catch(x){S.list=[]}
+ const st=S.entry.status;S.hist=[];S.scr=st==='done'?'done':st==='later'?'later':'ask';
+ header();render();schedule();
+}
+async function resolveNames(){if(!U||!U.profiles)return;const ids=S.members.map(m=>m.id).filter(id=>!(id in S.names));if(!ids.length)return;try{const ps=await U.profiles(ids);let ch=false;ids.forEach(id=>{const n=ps&&ps[id]&&ps[id].name;S.names[id]=n||'';ch=true});if(ch&&S.tab==='comm')$('#app').innerHTML=comm()}catch(x){}}
+header();load();
+addEventListener('visibilitychange',()=>{if(!document.hidden&&ymd(new Date())!==T){T=ymd(new Date());load()}});
+(async()=>{
+ const C=window.claude;if(!C||!C.use)return;
+ try{
+  const [d,u]=await Promise.all([C.use('db'),C.use('user')]);U=u;
+  if(d&&u){uid=await u.id();if(uid){db=d;store=remote;remoteOK=true;
+   try{const s=await db.collection('members').doc(uid).get();if(s.exists)myM=clone(s.data())}catch(x){}
+   await load();
+   db.collection('members').onSnapshot(s=>{S.members=s.docs.map(x=>Object.assign({id:x.id},x.data()));if(S.tab==='comm')render()},()=>{});
+  }}
+ }catch(x){}
+})();
+}
+</script>
+</body>
+</html>
